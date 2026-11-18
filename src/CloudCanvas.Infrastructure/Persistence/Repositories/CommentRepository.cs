@@ -9,16 +9,27 @@ namespace CloudCanvas.Infrastructure.Persistence.Repositories
     {
         private readonly CCDBContext _context = context;
         private readonly ILogger<CommentRepository> logger = logger;
+
+        public async Task<bool> ExistsAsync(string id, CancellationToken cancellation = default)
+        => await _context.Comments.AnyAsync(c => c.Id == id, cancellation);
+
         public async Task<string?> AddCommentAsync(Comment comment, CancellationToken cancellation = default)
         {
             _context.Comments.Add(comment);
-            await _context.SaveChangesAsync(cancellation);
-            return comment.Id;
+            return await _context.SaveChangesAsync(cancellation) > 0? comment.Id: null;
         }
 
-        public async Task<bool> DeleteCommentAsync(string id, bool softDelete = true, CancellationToken cancellation = default)
+        // Returns false when comment not found
+        public async Task<bool> DeleteCommentAsync(string id, bool softDelete = false, CancellationToken cancellation = default)
         {
-            _context.Comments.Remove(new(){ Id = id, UserId = "", Text = "", PostId = "", UserDisplayName = "" });
+            if (softDelete)
+            {
+                var cmt = await _context.Comments.FindAsync(id, cancellation);
+                if (cmt is null) return false;
+                cmt.SetDeletedOn();
+                return await _context.SaveChangesAsync(cancellation) > 0;
+            }
+            _context.Comments.Remove(new() { Id = id, UserId = default!, Text = default!, PostId = default!, UserDisplayName = default! });
             return await _context.SaveChangesAsync(cancellation) > 0;
         }
 
@@ -26,7 +37,6 @@ namespace CloudCanvas.Infrastructure.Persistence.Repositories
         {
             Comment? comment = await _context.Comments.FindAsync(cmt.Id, cancellation);
             if (comment == null) return false;
-
             comment.Text = cmt.Text;
             comment.SetModifiedOn();
             return await _context.SaveChangesAsync(cancellation) > 0;
@@ -34,8 +44,8 @@ namespace CloudCanvas.Infrastructure.Persistence.Repositories
 
         public async Task<IEnumerable<Comment>> GetAllCommentsAsync(string postId, CancellationToken cancellation)
         => await _context.Comments.Where(x => x.PostId == postId).AsNoTracking().ToListAsync(cancellation);
-    
-        public async Task<Comment?> SingleAsync(string id, CancellationToken cancellation = default) 
+
+        public async Task<Comment?> SingleAsync(string id, CancellationToken cancellation = default)
         => await _context.Comments.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id, cancellation);
     }
 }

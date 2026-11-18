@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using CloudCanvas.Application.Abstractions.Persistence;
 using CloudCanvas.Application.Common.Exceptions;
 using CloudCanvas.Domain.Posts.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Logging;
 
 namespace CloudCanvas.Application.Posts.Comments.Commands.EditComment
@@ -22,24 +23,23 @@ namespace CloudCanvas.Application.Posts.Comments.Commands.EditComment
             _logger = logger;
         }
 
-        public async Task<EditCommentResponse> Handle(EditCommentCommand request, CancellationToken cancellationToken)
+        public async Task<EditCommentResponse> Handle(EditCommentCommand cmd, CancellationToken cancellation)
         {
+            bool postExists = await _postRepository.ExistsAsync(cmd.PostId, cancellation); // Ensure the post exists before editing a comment
+            var cmtExists = await _commentRepository.ExistsAsync(cmd.CommentId, cancellation);
             
-            var comment = await _commentRepository.SingleAsync(request.Id, cancellationToken);
-            if (comment == null)
-            {
-                _logger.LogWarning("Comment with ID '{CommentId}' not found.", request.Id);
-                throw new NotFoundException($"Comment with ID '{request.Id}' not found.");
-            }
-
-            comment.Text = request.Text;
+            if (!postExists) throw new NotFoundException($"Post with ID '{cmd.PostId}' not found.");
+            if (!cmtExists) throw new NotFoundException($"Comment with ID '{cmd.CommentId}' not found.");
+            var comment = (await _commentRepository.SingleAsync(cmd.CommentId, cancellation))!;
+            if (cmd.OnBehalfOf != comment.UserId) throw new AuthorizationException($"Forbidden: Edit Comment '{cmd.CommentId}' by user '{cmd.OnBehalfOf}'.");
+            
+            comment.Text = cmd.Comment.NewText;
             comment.SetModifiedOn();
-
-            await _commentRepository.EditCommentAsync(comment, cancellationToken);
 
             return new EditCommentResponse
             {
-                Success = true,
+                Success = await _commentRepository.EditCommentAsync(comment, cancellation),
+                StatusCode = System.Net.HttpStatusCode.NoContent,
                 Comment = comment.ToProjection()
             };
         }

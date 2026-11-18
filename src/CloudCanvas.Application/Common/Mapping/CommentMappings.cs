@@ -19,15 +19,20 @@ namespace CloudCanvas.Application.Common.Mapping
             };
         }
 
-        public static EditCommentCommand ToEditCommentCommand(this Comment comment)
+        public static EditCommentCommand ToEditCommentCommand(this EditCommentRequest req, string commentId, string onBehalfOf)
         {
-            return new()
+            var modifications = new EditCommentRequest()
             {
-                Id = comment.Id,
-                Text = comment.Text,
-                UserId = comment.UserId,
-                PostId = comment.PostId,
-                UserDisplayName = comment.UserDisplayName
+                PostId = req.PostId.Trim().Normalize(),
+                NewText = req.NewText.Trim().Normalize()
+            };
+
+            return new EditCommentCommand()
+            { 
+                CommentId = commentId.Trim().Normalize(),
+                PostId = req.PostId.Trim().Normalize(),
+                Comment = modifications,
+                OnBehalfOf = onBehalfOf // EDIT on behalf of current user
             };
         }
     }
