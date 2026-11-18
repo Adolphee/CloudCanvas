@@ -52,12 +52,19 @@ class SQLService(PersistenceService):
                 connection.close()
 
     def verify_no_prior_enrichment(self, photo_id: str) -> bool:
-        table = self.get_table(Constants.Tables.PHOTOS)
+        table = self.get_table(Constants.Tables.SMARTTAGS) # for smartTags
         with self._engine.begin() as conn:
             try:
-                query = select(table.c.SmartTags, table.c.SmartCaption).where( table.c.Id == photo_id).limit(1)
-                row = conn.execute(query).fetchone()
-                if row and row.SmartTags and row.SmartCaption:
+                query = select(table.c.Name).where(table.c.PostId == photo_id).limit(1)
+                row = conn.execute(query).fetchone() # one is enough to prove prior enrichment
+                if row and row.Name:
+                    logger.info("Prior enrichment found for photo: %a", row._asdict())
+                    return True
+                
+                table = self.get_table(Constants.Tables.PHOTOS) # for smartCaption
+                query = select(table.c.SmartCaption).where(table.c.Id == photo_id)
+                row = conn.execute(query).fetchone() # also one is enough
+                if row and row.SmartCaption:
                     logger.info("Prior enrichment found for photo: %a", row._asdict())
                     return True
             except Exception as e:
