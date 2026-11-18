@@ -171,7 +171,7 @@ namespace CloudCanvas.Infrastructure.Projection
             using var queryable = _container.GetItemQueryIterator<T>();
             while (queryable.HasMoreResults)
             {
-                var feedResponse = await queryable.ReadNextAsync(cancellationToken: cancellation);
+                var feedResponse = await queryable.ReadNextAsync(cancellation);
                 var availableItems = feedResponse.Where(i => i.TimeStamps.DeletedOn <= DateTimeOffset.MinValue);
                 if (filter != null)
                 {

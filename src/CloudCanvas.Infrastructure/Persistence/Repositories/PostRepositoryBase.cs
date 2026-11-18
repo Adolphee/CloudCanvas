@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using CloudCanvas.Application.Abstractions.Persistence;
 using CloudCanvas.Application.Common;
 using CloudCanvas.Application.Common.Exceptions;
+using CloudCanvas.Domain.Posts.Contracts;
 using CloudCanvas.Domain.Posts.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
