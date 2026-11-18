@@ -13,7 +13,7 @@ namespace CloudCanvas.Application.Posts.Photos
         public string? SmartCaption { get; init; } = default!;
         public string? Title { get; init; }
         public List<string> UserTags { get; init; } = [];
-        public List<SmartTag> SmartTags { get; init; } = [];
+        public List<string> SmartTags { get; init; } = [];
         public Dictionary<string, string> Thumbnails { get; init; } = [];
         public string? GalleryId { get; init; } = default!;
 

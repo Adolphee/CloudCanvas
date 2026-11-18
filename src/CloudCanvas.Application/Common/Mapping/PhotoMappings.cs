@@ -51,7 +51,7 @@ namespace CloudCanvas.Application.Common.Mapping
                 Title = photo.Title,
                 ContentLength = photo.ContentLength,
                 UserTags = photo.UserTags,
-                SmartTags = photo.SmartTags,
+                SmartTags = photo.SmartTags.Select(t => t.Name).ToList(),
                 GalleryId = photo.GalleryId,
                 Reactions = {
                     Likes = photo.LikesCount(),
@@ -92,6 +92,7 @@ namespace CloudCanvas.Application.Common.Mapping
             return p;
         }
 
+        /// Potential candidate for removal, it doesn't make sense to have a mapping in this direction
         public static Photo ToPhoto(this PhotoDTO dto, bool assignThumbnaiIds = true)
         {
             Photo p = new()
@@ -102,12 +103,7 @@ namespace CloudCanvas.Application.Common.Mapping
                 Caption = dto.Description,
                 SmartCaption = dto.SmartCaption,
                 UserTags = dto.UserTags ?? dto.UserTags ?? [],
-                SmartTags = dto.SmartTags?.Select(st => new SmartTag
-                {
-                    Id = st.Id ?? Guid.NewGuid().ToString(),
-                    Name = st.Name,
-                    Confidence = st.Confidence
-                }).ToList() ?? [],
+                SmartTags = dto.SmartTags?.Select(tag => new SmartTag{ Name = tag }).ToList() ?? [],
                 ContentLength = dto.ContentLength,
                 Location = dto.Location,
                 UserId = dto.UserId!,
@@ -148,7 +144,7 @@ namespace CloudCanvas.Application.Common.Mapping
             CommentsEnabled = fmdt.CommentsEnabled ?? false
         };
 
-        public static EnrichmentTarget ToEnrichmentTarget(this PhotoDTO photo) => new(photo.Id!, photo.UserId!, photo.Location) { tags = photo.SmartTags };
+        public static EnrichmentTarget ToEnrichmentTarget(this PhotoDTO photo) => new(photo.Id!, photo.UserId!, photo.Location);
 
         // CONVERT TO COMMANDS
         public static CreatePhotoCommand IssueCreationCommand(this Photo photo, Creator creator) => new()
