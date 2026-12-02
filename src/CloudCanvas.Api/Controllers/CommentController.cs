@@ -11,7 +11,7 @@ using CloudCanvas.Application.Users.Commands.EnsureUserExists;
 
 namespace CloudCanvas.Api.Controllers
 {
-    //[Authorize]
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     [RequiredScope(RequiredScopesConfigurationKey = "AzureAd:Scopes")]

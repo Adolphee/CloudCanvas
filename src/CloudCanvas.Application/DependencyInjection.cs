@@ -1,4 +1,6 @@
 ﻿using CloudCanvas.Application.Posts.Comments.Commands.AddComment;
+using CloudCanvas.Application.Posts.Comments.Commands.EditComment;
+using CloudCanvas.Application.Posts.Comments.Commands.RemoveComment;
 using CloudCanvas.Application.Posts.Comments.Queries;
 using CloudCanvas.Application.Posts.Galleries.Commands.CreateGallery;
 using CloudCanvas.Application.Posts.Photos.Commands.CreatePhoto;
@@ -25,14 +27,16 @@ namespace CloudCanvas.Application
                 cfg.RegisterServicesFromAssemblyContaining<CreateGalleryCommand>();
                 cfg.RegisterServicesFromAssemblyContaining<EnsureUserExistsCommand>();
 
+                cfg.RegisterServicesFromAssemblyContaining<EditCommentCommand>();
+                cfg.RegisterServicesFromAssemblyContaining<RemoveCommentCommand>();
                 cfg.RegisterServicesFromAssemblyContaining<GetCommentsByPostIdQuery>();
-                cfg.RegisterServicesFromAssemblyContaining<VerifyExistenceByIdQuery>();
+                cfg.RegisterServicesFromAssemblyContaining<VerifyPostExistsByIdQuery>();
                 cfg.RegisterServicesFromAssemblyContaining<GetAllPhotosQuery>();
                 cfg.RegisterServicesFromAssemblyContaining<GetUserPhotosQuery>();
             });
 
             services.Configure<JsonSerializerOptions>(options =>
-            {   
+            {
                 options.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
                 options.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
             });

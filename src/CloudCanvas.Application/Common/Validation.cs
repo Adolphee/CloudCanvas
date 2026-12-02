@@ -1,4 +1,6 @@
-﻿using CloudCanvas.Application.Common.Exceptions;
+﻿using CloudCanvas.Application.Abstractions.Persistence;
+using CloudCanvas.Application.Common.Exceptions;
+using CloudCanvas.Domain.Posts.Entities;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Schema;
