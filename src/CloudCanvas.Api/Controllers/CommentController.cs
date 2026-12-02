@@ -61,7 +61,7 @@ namespace CloudCanvas.Api.Controllers
             {
                 Validate.StringValue(nameof(req.NewText), normal_newText);
                 Validate.StringValue(nameof(commentId), normal_id);
-            } catch (InvalidArgumentException e){ return BadRequest($"Comment ID and/or newText are invalid for this operation."); }
+            } catch (InvalidArgumentException e){ return BadRequest($"Comment ID and/or newText are invalid for this operation.{e.Message}"); }
 
             try
             {
@@ -95,7 +95,7 @@ namespace CloudCanvas.Api.Controllers
                 case HttpStatusCode.Unauthorized: return Unauthorized(e.Message);
                 case HttpStatusCode.Forbidden: return Forbid("You have no right to perform this operation.");
             }
-            return BadRequest(); // Can be misleading, should come up with better
+            return BadRequest(e.Message); // Can be misleading, should come up with better
         }
 
         private ActionResult ProcessReturn(HttpStatusCode code, string message = "")
