@@ -1,5 +1,5 @@
 ﻿using CloudCanvas.Application.Reactions.Common;
-using CloudCanvas.Domain.Enums;
+using CloudCanvas.Domain.Posts.Entities;
 
 namespace CloudCanvas.Application.Posts.Photos
 {
@@ -28,7 +28,6 @@ namespace CloudCanvas.Application.Posts.Photos
             Reactions = rOverview;
             OriginalFilename = oFilename;
             Location = url;
-            Classification = PostClassification.Photo.ToString();
         }
     }
 }

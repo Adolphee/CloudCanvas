@@ -1,4 +1,6 @@
-﻿using CloudCanvas.Application.Common.Exceptions;
+﻿using CloudCanvas.Application.Abstractions.Persistence;
+using CloudCanvas.Application.Common.Exceptions;
+using CloudCanvas.Domain.Posts.Entities;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Schema;
@@ -26,7 +28,7 @@ namespace CloudCanvas.Application.Common
         }
 
         /// <summary>
-        /// Loads and returns the main JSON schema for CloudCanvas, resolving any referenced subschemas.
+        /// OBSOLETE:Loads and returns the main JSON schema for CloudCanvas, resolving any referenced subschemas.
         /// </summary>
         /// <remarks>This method reads the primary schema file and a referenced subschema file from the
         /// application's base directory. It resolves the subschema using a preloaded resolver to ensure all schema
@@ -46,6 +48,7 @@ namespace CloudCanvas.Application.Common
             var schema = JSchema.Parse(MainSchemaJson, resolver);
             return schema;
         }
+
         public static double Number(string paramName, double paramValue, double max = int.MaxValue, double min = 0)
         {
             if(min > paramValue || paramValue > max) 
