@@ -1,4 +1,4 @@
-﻿namespace CloudCanvas.Domain.Abstractions.Identity
+﻿namespace CloudCanvas.Application.Abstractions.Identity
 {
     public record ApplicationUser
     {

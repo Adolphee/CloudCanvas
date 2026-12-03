@@ -7,7 +7,7 @@ using static CloudCanvas.Application.Common.Constants.ServiceBus;
 
 namespace CloudCanvas.Infrastructure.Messaging
 {
-    public sealed class SBMessageBuilder : IMessageBuilder
+    public class SBMessageBuilder : IMessageBuilder
     {
         private CCEventMessage _message = default!;
         public SBMessageBuilder(PhotoDTO payload)

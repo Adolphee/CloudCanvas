@@ -1,13 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace CloudCanvas.Application.Posts.Photos.Queries.GetPhotosByUser
+﻿namespace CloudCanvas.Application.Posts.Photos.Queries.GetPhotosByUser
 {
     public record GetUserPhotosQuery: IRequest<GetUserPhotosResult>
     {
-        [Required, MaxLength(50)]
-        public required string UserId { get; init; }
+        public string UserId { get; set; }
+        public string ContainerName { get; set; }
 
-        [Required, MaxLength(100)]
-        public required string ContainerName { get; init; }
+        public GetUserPhotosQuery(string id, string container = Projection.Containers.UserPhotos)
+        {
+            UserId = id;
+            ContainerName = container;
+        }
     }
 }

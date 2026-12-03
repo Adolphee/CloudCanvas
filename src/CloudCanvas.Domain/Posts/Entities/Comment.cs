@@ -1,17 +1,22 @@
-﻿
+﻿using CloudCanvas.Domain.Abstractions;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using CloudCanvas.Domain.Entities;
+
 namespace CloudCanvas.Domain.Posts.Entities
 {
-    public class Comment : ReactionTarget
+    public class Comment: AuditableEntity
     {
+        public required string Id { get; set; }
         [MaxLength(255), Required]
-        public required string Text { get; set; } = default!;
+        public string Text { get; set; } = default!;
         [Required]
-        public required string PostId { get; init; } = default!;
+        public string PostId { get; set; } = default!;
         public Post Post { get; set; } = default!;
-        public required string UserDisplayName { get; init; } = default!;
+        [Required]
+        public string UserId { get; set; } = default!;
+
+        [NotMapped]
+        public string UserName { get; set; } = default!;
     }
 
     // Idea: introduce Special (Rich Text) comments

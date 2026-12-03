@@ -7,8 +7,9 @@ namespace CloudCanvas.Application.Posts.DTOs
     {
         public required string Id { get; init; }
         public required string UserId { get; init; }
-        public required CreatorMinimal Creator { get; init; }
+        public required CreatorMinimal Creator { get; init; } = default!;
+        public required string Classification { get; init; } = default!;
         public ReactionsOverviewDTO Reactions { get; init; } = new();
-        public required TimeStamps TimeStamps { get; init; }
+        public AuditableEntity TimeStamps { get; init; } = new();
     }
 }

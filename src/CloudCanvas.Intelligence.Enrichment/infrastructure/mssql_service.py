@@ -1,12 +1,11 @@
 import json
 import logging as logger
-import uuid
+from unittest import result
 from domain.constants import Constants
 from sqlalchemy import Engine, MetaData, Table, select, update
 from sqlalchemy.exc import NoSuchTableError
 from application.exceptions import TableNotFoundException
 from application.ports import PersistenceService
-from domain.models import ImageTag
 
 
 class SQLService(PersistenceService):
@@ -16,7 +15,7 @@ class SQLService(PersistenceService):
         metadata = MetaData()
         try:
             return Table(name, metadata, autoload_with=self._engine)
-        except Exception as e:
+        except Exception | NoSuchTableError as e:
             logger.exception("Table %a not found.", name)
             raise TableNotFoundException(
                 tableName=name, database=self._engine.url.database or "[Unknown / Missing]")
@@ -31,46 +30,39 @@ class SQLService(PersistenceService):
                     .values(SmartCaption=ai_caption)
                 )
                 connection.commit()
-            except Exception as e:
-                logger.exception("Failed to save caption to persistence store (SQL): %a", photo_id, exc_info=e)
+            except Exception | NoSuchTableError as e:
+                logger.exception("Failed to save caption to persistence store (SQL): %a", photo_id)
             finally:
                 connection.close()
 
-    def update_smartTags(self, photo_id: str, ai_tags: list[ImageTag]):
-        table = self.get_table(Constants.Tables.SMARTTAGS)
+    def update_smartTags(self, photo_id: str, ai_tags: list[str]):
+        table = self.get_table(Constants.Tables.PHOTOS)
         with self._engine.begin() as connection:
             try:
-                for tag in ai_tags:
-                    connection.execute(
-                        table.insert().values(Id=uuid.uuid4(), PostId=photo_id, Name=tag.name, Confidence=tag.confidence)
-                    )
+                connection.execute(
+                    table.update()
+                    .where(table.c.Id == photo_id)
+                    .values(SmartTags=json.dumps(ai_tags))
+                )
                 connection.commit()
             except Exception as e:
-                logger.exception("Failed to save caption to persistence store (SQL): %a", photo_id, exc_info=e)
+                logger.exception("Failed to save caption to persistence store (SQL): %a", photo_id)
                 raise
             finally:
                 connection.close()
 
     def verify_no_prior_enrichment(self, photo_id: str) -> bool:
-        table = self.get_table(Constants.Tables.SMARTTAGS) # for smartTags
+        table = self.get_table(Constants.Tables.PHOTOS)
         with self._engine.begin() as conn:
             try:
-                query = select(table.c.Name).where(table.c.PostId == photo_id).limit(1)
-                row = conn.execute(query).fetchone() # one is enough to prove prior enrichment
-                if row and row.Name:
-                    logger.info("Prior enrichment found for photo: %a", row._asdict())
-                    return True
-                
-                table = self.get_table(Constants.Tables.PHOTOS) # for smartCaption
-                query = select(table.c.SmartCaption).where(table.c.Id == photo_id)
-                row = conn.execute(query).fetchone() # also one is enough
-                if row and row.SmartCaption:
+                query = select(table.c.SmartTags, table.c.SmartCaption).where( table.c.Id == photo_id).limit(1)
+                row = conn.execute(query).fetchone()
+                if row and row.SmartTags and row.SmartCaption:
                     logger.info("Prior enrichment found for photo: %a", row._asdict())
                     return True
             except Exception as e:
-                logger.exception("Failed to verify prior enrichment in persistence store for photo: %a", photo_id, exc_info=e)
+                logger.exception("Failed to verify prior enrichment in persistence store for photo: %a", photo_id)
                 return False
-            finally: conn.close()
         return False
 
     def close_connection(self):

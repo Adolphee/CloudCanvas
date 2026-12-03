@@ -1,4 +1,4 @@
-﻿using CloudCanvas.Domain.Abstractions.Identity;
+﻿using CloudCanvas.Application.Abstractions.Identity;
 
 namespace CloudCanvas.Application.Users.Commands.EnsureUserExists
 {

@@ -2,10 +2,13 @@
 {
     public interface IPublishable
     {
+        public DateTimeOffset PublishedOn { get; set; }
+        public DateTimeOffset UnpublishedOn { get; set; }
+
         public bool UnPublish(string userId);
         public bool Publish(string userId);
 
-        protected bool SetPublishedOn();
-        protected bool SetUnpublishedOn();
+        public bool SetPublishedOn();
+        public bool SetUnpublishedOn();
     }
 }

@@ -10,8 +10,9 @@ class Mapper:
         self.logger = logging.getLogger(__name__)
 
     @staticmethod
-    def to_tag_list(tags: list[str]) -> list[ImageTag]:
-        return [ImageTag(name=tag) for tag in tags]
+    def to_tag_list(tags_dict: list[CosmosDict]) -> list[ImageTag]:
+        A = Constants.Attr
+        return [ImageTag(name=tag[A.NAME], confidence=tag[A.CONFIDENCE]) for tag in tags_dict]
 
     @staticmethod
     def to_photo(photo_dict: CosmosDict) -> Photo | None:
@@ -29,5 +30,7 @@ class Mapper:
         is_completed = A.TAGS in photo_dict and A.CAPTION in photo_dict
         if photo and is_completed:
             photo.caption = photo_dict[A.CAPTION]
-            photo.tags = [ImageTag(name=tag) for tag in photo_dict[A.TAGS]]
+            photo.tags = [ImageTag(name=tag[A.NAME], confidence=tag[A.CONFIDENCE]) for tag in photo_dict[A.TAGS]]
         return photo
+
+#[ImageTag(name=tag[A.NAME], confidence=tag[A.CONFIDENCE]) for tag in photo_dict[A.TAGS]]
