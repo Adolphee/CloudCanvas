@@ -1,0 +1,29 @@
+<mat-toolbar color="mat-primary">
+<a class="title" href="/">{{ title }}</a>
+
+  <span class="toolbar-spacer"></span>
+
+  <a mat-button [routerLink]="['profile']">Profile</a>
+  <a mat-button [routerLink]="['guarded']">Guarded</a>
+    @if (!loginDisplay) {
+    <a mat-raised-button (click)="authService.login()">Login</a>
+    }
+    <mat-menu #loginMenu="matMenu">
+      <a mat-menu-item (click)="authService.loginRedirect()">Login using Redirect</a>
+      <a mat-menu-item (click)="authService.loginPopup()">Login using Popup</a>
+    </mat-menu>
+    @if (loginDisplay) {
+      <a mat-raised-button color="accent" (click)="authService.logout()">Logout</a>
+    }
+    <mat-menu #logoutMenu="matMenu">
+      <a mat-menu-item (click)="authService.logout()">Logout using Redirect</a>
+      <a mat-menu-item (click)="authService.logout()">Logout using Popup</a>
+    </mat-menu>
+    <mat-slide-toggle>Theme</mat-slide-toggle>
+</mat-toolbar>
+<div class="container">
+  <!--This is to avoid reload during acquireTokenSilent() because of hidden iframe -->
+  @if (!isIframe) {
+  <router-outlet></router-outlet>
+  }
+</div>

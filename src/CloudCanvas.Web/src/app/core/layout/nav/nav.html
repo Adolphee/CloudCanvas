@@ -1,0 +1,12 @@
+<mat-toolbar>
+  <span>Portfolio</span>
+  @for (item of items(); track item.path) {
+    <a mat-button [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+  }
+  <span class="spacer"></span>
+  @if (auth.isAuthenticated()) {
+    <button mat-button (click)="auth.logout()">Sign out</button>
+  } @else {
+    <button mat-button (click)="auth.login()">Sign in</button>
+  }
+</mat-toolbar>

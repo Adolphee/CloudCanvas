@@ -1,0 +1,178 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use "@angular/material" as mat;
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: dark;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+
+
+/* Light Theme */
+:root, :host {
+  @include mat.theme-overrides((
+    primary: #006689,
+    on-primary: #ffffff,
+    primary-container: #c3e8ff,
+    on-primary-container: #001e2c,
+    inverse-primary: #78d1ff,
+    primary-fixed: #c3e8ff,
+    primary-fixed-dim: #78d1ff,
+    on-primary-fixed: #001e2c,
+    on-primary-fixed-variant: #004c68,
+    secondary: #3a6379,
+    on-secondary: #ffffff,
+    secondary-container: #c2e8ff,
+    on-secondary-container: #001e2c,
+    secondary-fixed: #c2e8ff,
+    secondary-fixed-dim: #a2cce5,
+    on-secondary-fixed: #001e2c,
+    on-secondary-fixed-variant: #204b60,
+    tertiary: #596408,
+    on-tertiary: #ffffff,
+    tertiary-container: #ddeb84,
+    on-tertiary-container: #191e00,
+    tertiary-fixed: #ddeb84,
+    tertiary-fixed-dim: #c1ce6b,
+    on-tertiary-fixed: #191e00,
+    on-tertiary-fixed-variant: #434b00,
+    background: #4613de,
+    on-background: #1c1b1c,
+    surface: #fcf8f8,
+    surface-dim: #dcd9d9,
+    surface-bright: #fcf8f8,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #f6f3f2,
+    surface-container: #f0eded,
+    surface-container-high: #ebe7e7,
+    surface-container-highest: #e5e2e1,
+    on-surface: #1c1b1c,
+    shadow: #000000,
+    scrim: #000000,
+    surface-tint: #5a5f63,
+    inverse-surface: #313030,
+    inverse-on-surface: #f3f0f0,
+    outline: #74777a,
+    outline-variant: #c4c7ca,
+    neutral: #787777,
+    neutral10: #1c1b1c,
+    error: #ba1a1a,
+    error-container: #ffdad6,
+    on-error: #ffffff,
+    on-error-container: #410002,
+    surface-variant: #e0e3e6,
+    on-surface-variant: #43474a,
+    neutral-variant: #74777a,
+    neutral-variant20: #2d3134,
+    inverse-secondary: #a2cce5,
+    inverse-tertiary: #c1ce6b,
+  ));
+}
+
+/* Dark Theme */
+.dark {
+  @include mat.theme-overrides((
+    primary: #78d1ff,
+    on-primary: #003549,
+    primary-container: #004c68,
+    on-primary-container: #c3e8ff,
+    inverse-primary: #006689,
+    primary-fixed: #c3e8ff,
+    primary-fixed-dim: #78d1ff,
+    on-primary-fixed: #001e2c,
+    on-primary-fixed-variant: #004c68,
+    secondary: #a2cce5,
+    on-secondary: #003549,
+    secondary-container: #204b60,
+    on-secondary-container: #c2e8ff,
+    secondary-fixed: #c2e8ff,
+    secondary-fixed-dim: #a2cce5,
+    on-secondary-fixed: #001e2c,
+    on-secondary-fixed-variant: #204b60,
+    tertiary: #c1ce6b,
+    on-tertiary: #2d3400,
+    tertiary-container: #434b00,
+    on-tertiary-container: #ddeb84,
+    tertiary-fixed: #ddeb84,
+    tertiary-fixed-dim: #c1ce6b,
+    on-tertiary-fixed: #191e00,
+    on-tertiary-fixed-variant: #434b00,
+    background: #131313,
+    on-background: #e5e2e1,
+    surface: #131313,
+    surface-dim: #131313,
+    surface-bright: #3a3939,
+    surface-container-lowest: #0e0e0e,
+    surface-container-low: #1c1b1c,
+    surface-container: #201f20,
+    surface-container-high: #2a2a2a,
+    surface-container-highest: #353535,
+    on-surface: #e5e2e1,
+    shadow: #000000,
+    scrim: #000000,
+    surface-tint: #c2c7cb,
+    inverse-surface: #e5e2e1,
+    inverse-on-surface: #313030,
+    outline: #8e9194,
+    outline-variant: #43474a,
+    neutral: #787777,
+    neutral10: #1c1b1c,
+    error: #ffb4ab,
+    error-container: #93000a,
+    on-error: #690005,
+    on-error-container: #ffdad6,
+    surface-variant: #43474a,
+    on-surface-variant: #c4c7ca,
+    neutral-variant: #74777a,
+    neutral-variant20: #2d3134,
+    inverse-secondary: #3a6379,
+    inverse-tertiary: #596408,
+  ));
+}
+
+/* Typography */
+:root, :host {
+  /* core typography tokens are not generating css variables, hence below */
+  --mat-sys-brand-font-family: Roboto;
+  --mat-sys-plain-font-family: Roboto;
+  --mat-sys-bold-font-weight: 700;
+  --mat-sys-medium-font-weight: 500;
+  --mat-sys-regular-font-weight: 400;
+
+  @include mat.theme-overrides((
+    brand-family: Roboto,
+    plain-family: Roboto,
+    bold-weight: 700,
+    medium-weight: 500,
+    regular-weight: 400,
+  ));
+}
