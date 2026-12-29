@@ -1,18 +1,42 @@
 // app.config.ts
 import { ApplicationConfig, importProvidersFrom } from "@angular/core";
-import { provideRouter } from "@angular/router";
+import { provideRouter, TitleStrategy } from "@angular/router";
 import { routes } from "./app.routes";
-import { BrowserModule } from "@angular/platform-browser";
-import { provideHttpClient, withInterceptorsFromDi, HTTP_INTERCEPTORS, withFetch, withInterceptors } from "@angular/common/http";
+import { BrowserModule, Title } from "@angular/platform-browser";
+import {
+  provideHttpClient,
+  withInterceptorsFromDi,
+  HTTP_INTERCEPTORS,
+  withFetch,
+  withInterceptors,
+} from "@angular/common/http";
 import { provideNoopAnimations } from "@angular/platform-browser/animations";
-import { IPublicClientApplication, PublicClientApplication, InteractionType, BrowserCacheLocation, LogLevel } from "@azure/msal-browser";
-import { MsalInterceptor, MSAL_INSTANCE, MsalInterceptorConfiguration, MsalGuardConfiguration, MSAL_GUARD_CONFIG, MSAL_INTERCEPTOR_CONFIG, MsalService, MsalGuard, MsalBroadcastService } from "@azure/msal-angular";
-import { inject, provideAppInitializer } from '@angular/core';
-import { MatMenuModule } from '@angular/material/menu';
+import {
+  IPublicClientApplication,
+  PublicClientApplication,
+  InteractionType,
+  BrowserCacheLocation,
+  LogLevel,
+} from "@azure/msal-browser";
+import {
+  MsalInterceptor,
+  MSAL_INSTANCE,
+  MsalInterceptorConfiguration,
+  MsalGuardConfiguration,
+  MSAL_GUARD_CONFIG,
+  MSAL_INTERCEPTOR_CONFIG,
+  MsalService,
+  MsalGuard,
+  MsalBroadcastService,
+} from "@azure/msal-angular";
+import { inject, provideAppInitializer } from "@angular/core";
+import { MatMenuModule } from "@angular/material/menu";
 import { MatButtonModule } from "@angular/material/button";
 import { firstValueFrom } from "rxjs/internal/firstValueFrom";
-    
-provideAppInitializer(() => inject(MsalService).instance.initialize())
+import { CCTitleStrategy } from "./core/layout/page-title/app-title.strategy";
+import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
+
+provideAppInitializer(() => inject(MsalService).instance.initialize());
 
 export function loggerCallback(logLevel: LogLevel, message: string) {
   console.log(message);
@@ -42,7 +66,9 @@ export function MSALInstanceFactory(): IPublicClientApplication {
 
 export function MSALInterceptorConfigFactory(): MsalInterceptorConfiguration {
   const protectedResourceMap = new Map<string, Array<string>>();
-  protectedResourceMap.set("https://graph.microsoft.com/v1.0/me", ["user.read"]);
+  protectedResourceMap.set("https://graph.microsoft.com/v1.0/me", [
+    "user.read",
+  ]);
 
   return {
     interactionType: InteractionType.Redirect,
@@ -83,6 +109,10 @@ export const appConfig: ApplicationConfig = {
       provide: MSAL_INTERCEPTOR_CONFIG,
       useFactory: MSALInterceptorConfigFactory,
     },
+    {
+      provide: TitleStrategy,
+      useExisting: CCTitleStrategy,
+    },
     MsalService,
     MsalGuard,
     MsalBroadcastService,
@@ -90,6 +120,7 @@ export const appConfig: ApplicationConfig = {
       const msal = inject(MsalService);
       await firstValueFrom(msal.initialize());
       await firstValueFrom(msal.handleRedirectObservable());
-    })
+    }),
+    importProvidersFrom(NgbModule),
   ],
 };

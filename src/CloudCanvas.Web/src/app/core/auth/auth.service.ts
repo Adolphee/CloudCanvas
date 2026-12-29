@@ -44,7 +44,9 @@ export class AuthService {
 
   constructor() {
     this.refresh();
-
+    this.msal.handleRedirectObservable().subscribe({
+      error: err => console.error('Redirect failed', err),
+    });
     this.broadcast.inProgress$
       .pipe(
         filter(s => s === InteractionStatus.None),
@@ -66,7 +68,6 @@ export class AuthService {
     if (!instance.getActiveAccount() && all.length > 0) {
       instance.setActiveAccount(all[0]);
     }
-    console.log('Active account:', instance.getActiveAccount()); // TODO: Remove this debug log after confirming the active account is set correctly
     return instance.getActiveAccount();
   }
 

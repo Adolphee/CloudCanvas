@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
-import { Profile, ProfileUpdate } from '../domain/profile';
+import { UserProfile, ProfileUpdate } from '../domain/profile';
 
 interface ProfileDto {
   id: string;
@@ -10,7 +10,7 @@ interface ProfileDto {
   bio?: string;
 }
 
-const toProfile = (d: ProfileDto): Profile => ({
+const toProfile = (d: ProfileDto): UserProfile => ({
   id: d.id,
   displayName: d.display_name,
   email: d.email,
@@ -22,7 +22,7 @@ const toProfile = (d: ProfileDto): Profile => ({
 export class ProfileApi {
   private readonly http = inject(HttpClient);
 
-  readonly profile = httpResource<Profile>(() => '/api/me/profile', {
+  readonly profile = httpResource<UserProfile>(() => '/api/me/profile', {
     parse: (raw) => toProfile(raw as ProfileDto),
   });
 

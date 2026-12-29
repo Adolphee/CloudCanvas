@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { Guarded } from "./guarded";
+import { Galleries } from "./galleries";
 
-describe("Guarded", () => {
-  let component: Guarded;
-  let fixture: ComponentFixture<Guarded>;
+describe("Galleries", () => {
+  let component: Galleries;
+  let fixture: ComponentFixture<Galleries>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Guarded],
+      imports: [Galleries],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Guarded);
+    fixture = TestBed.createComponent(Galleries);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

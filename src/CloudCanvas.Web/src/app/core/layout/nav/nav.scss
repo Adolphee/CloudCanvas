@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+
+.spacer { flex: 1 1 auto; }
+.container { padding: 1rem; }
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+  .mdc-button__label {
+    color: white
+  }
+}
+
+.mat-toolbar {
+  background-color: #006689;
+  color: white;
+}
+
+a.title {
+  color: white;
+  text-decoration: none;
+}

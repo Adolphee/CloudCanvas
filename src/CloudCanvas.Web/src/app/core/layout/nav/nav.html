@@ -1,12 +1,18 @@
 <mat-toolbar>
-  <span>Portfolio</span>
+  <a class="title" [routerLink]="['/']">{{ pageTitle() }}</a>
+  <span class="toolbar-spacer"></span>
   @for (item of items(); track item.path) {
     <a mat-button [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
   }
-  <span class="spacer"></span>
   @if (auth.isAuthenticated()) {
     <button mat-button (click)="auth.logout()">Sign out</button>
   } @else {
     <button mat-button (click)="auth.login()">Sign in</button>
+    <!-- <button [matMenuTriggerFor]="loginMenu" mat-raised-button>Login</button> -->
   }
+  <mat-menu #loginMenu="matMenu">
+    <a mat-menu-item (click)="auth.loginRedirect()">Sign In using Redirect</a>
+    <a mat-menu-item (click)="auth.loginPopup()">Sign In using Popup</a>
+  </mat-menu>
+  <mat-slide-toggle>Theme</mat-slide-toggle>
 </mat-toolbar>

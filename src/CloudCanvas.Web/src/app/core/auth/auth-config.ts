@@ -9,6 +9,7 @@ import {
   LogLevel,
   Configuration,
   BrowserCacheLocation,
+  InteractionType,
 } from '@azure/msal-browser';
 
 /**
@@ -44,5 +45,5 @@ export const msalConfig: Configuration = {
  * https://learn.microsoft.com/entra/identity-platform/permissions-consent-overview#openid-connect-scopes
  */
 export const loginRequest = {
-  scopes: [],
+  scopes: [{ name: 'user.read', description: 'Read user profile' }],
 };
